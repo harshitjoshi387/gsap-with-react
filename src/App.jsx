@@ -4,17 +4,24 @@ import gsap from 'gsap'
 
 const App = () => {
   const boxRef= useRef(null)
+  const containerRef= useRef(null)
 
-  useGSAP(()=>{
+  const contextSafe= useGSAP(()=>{
     gsap.to(boxRef.current,{
       x:700,
       duration:1,
       delay:0.5,
     })
-  })
+
+  },{
+      scope: containerRef.current,dependencies:[],revertOnUpdate:true
+    })
   return (
-    <div>
+    <div ref={containerRef}>
       <div ref={boxRef} className="box"></div>
+      <button onClick={(contextSafe(()=>{
+        
+      }))}></button>
     </div>
   )
 }
