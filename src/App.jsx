@@ -6,7 +6,7 @@ const App = () => {
   const boxRef= useRef(null)
   const containerRef= useRef(null)
 
-  const contextSafe= useGSAP(()=>{
+  const {contextSafe}= useGSAP(()=>{
     gsap.to(boxRef.current,{
       x:700,
       duration:1,
@@ -14,7 +14,7 @@ const App = () => {
     })
 
   },{
-      scope: containerRef.current,dependencies:[],revertOnUpdate:true
+      scope: containerRef,dependencies:[],revertOnUpdate:true
     })
   return (
     <div ref={containerRef}>
